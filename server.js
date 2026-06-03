@@ -5,7 +5,6 @@ const { initDb } = require('./src/db/initDb');
 
 const PORT = process.env.PORT || 4000;
 
-// Inicializa la base de datos (crea la tabla si no existe) y luego levanta el servidor.
 initDb()
   .then(() => {
     app.listen(PORT, () => {

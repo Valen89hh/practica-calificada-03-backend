@@ -1,7 +1,5 @@
 const Joi = require('joi');
 
-// Esquema para crear un producto (POST).
-// image_url es opcional: si no se envía, se obtiene de la API externa.
 const createProductSchema = Joi.object({
   name: Joi.string().min(2).max(150).required().messages({
     'string.empty': 'El nombre es obligatorio',
@@ -20,8 +18,6 @@ const createProductSchema = Joi.object({
   image_url: Joi.string().uri().allow('', null),
 });
 
-// Esquema para actualizar (PUT). Todos los campos son opcionales,
-// pero debe enviarse al menos uno.
 const updateProductSchema = Joi.object({
   name: Joi.string().min(2).max(150),
   description: Joi.string().allow('', null).max(2000),
@@ -34,10 +30,6 @@ const updateProductSchema = Joi.object({
     'object.min': 'Debes enviar al menos un campo para actualizar',
   });
 
-/**
- * Devuelve un middleware que valida req.body contra el esquema dado.
- * Si falla, crea un error 400 con los detalles y lo pasa a next().
- */
 function validate(schema) {
   return (req, res, next) => {
     const { error, value } = schema.validate(req.body, {
@@ -52,7 +44,7 @@ function validate(schema) {
       return next(err);
     }
 
-    req.body = value; // datos ya saneados
+    req.body = value;
     next();
   };
 }

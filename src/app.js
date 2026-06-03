@@ -8,7 +8,6 @@ const productsRouter = require('./routes/products.routes');
 
 const app = express();
 
-// ----- Middlewares globales -----
 const corsOrigin = process.env.CORS_ORIGIN || '*';
 app.use(
   cors({
@@ -16,9 +15,8 @@ app.use(
   })
 );
 app.use(express.json());
-app.use(requestLogger); // middleware de logging (morgan + formato propio)
+app.use(requestLogger);
 
-// ----- Healthcheck / raíz -----
 app.get('/', (req, res) => {
   res.json({
     name: 'Ecommerce API',
@@ -31,10 +29,8 @@ app.get('/api/health', (req, res) => {
   res.json({ status: 'ok', uptime: process.uptime() });
 });
 
-// ----- Rutas de la API -----
 app.use('/api/products', productsRouter);
 
-// ----- Manejo de rutas no encontradas y errores -----
 app.use(notFound);
 app.use(errorHandler);
 

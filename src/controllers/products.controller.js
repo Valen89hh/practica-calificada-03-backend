@@ -1,10 +1,6 @@
 const { query } = require('../config/db');
 const { fetchRandomImageUrl } = require('../services/image.service');
 
-/**
- * GET /api/products
- * Lista todos los productos (más recientes primero).
- */
 async function getAllProducts(req, res, next) {
   try {
     const { rows } = await query('SELECT * FROM products ORDER BY id DESC');
@@ -14,10 +10,6 @@ async function getAllProducts(req, res, next) {
   }
 }
 
-/**
- * GET /api/products/:id
- * Devuelve un producto por su ID.
- */
 async function getProductById(req, res, next) {
   try {
     const { id } = req.params;
@@ -35,16 +27,11 @@ async function getProductById(req, res, next) {
   }
 }
 
-/**
- * POST /api/products
- * Crea un producto. Si no se envía image_url, se obtiene de la API externa.
- */
 async function createProduct(req, res, next) {
   try {
     const { name, description = null, price, stock } = req.body;
     let { image_url } = req.body;
 
-    // Consumo de API externa: si no mandaron imagen, la buscamos automáticamente.
     if (!image_url) {
       image_url = await fetchRandomImageUrl(name);
     }
@@ -62,15 +49,10 @@ async function createProduct(req, res, next) {
   }
 }
 
-/**
- * PUT /api/products/:id
- * Actualiza un producto existente (actualización parcial).
- */
 async function updateProduct(req, res, next) {
   try {
     const { id } = req.params;
 
-    // Verificamos que exista
     const existing = await query('SELECT * FROM products WHERE id = $1', [id]);
     if (existing.rows.length === 0) {
       const err = new Error(`Producto con id ${id} no encontrado`);
@@ -78,7 +60,6 @@ async function updateProduct(req, res, next) {
       throw err;
     }
 
-    // Mezclamos los datos actuales con los nuevos (solo cambia lo enviado)
     const current = existing.rows[0];
     const updated = {
       name: req.body.name ?? current.name,
@@ -102,10 +83,6 @@ async function updateProduct(req, res, next) {
   }
 }
 
-/**
- * DELETE /api/products/:id
- * Elimina un producto.
- */
 async function deleteProduct(req, res, next) {
   try {
     const { id } = req.params;

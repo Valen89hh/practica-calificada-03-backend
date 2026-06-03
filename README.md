@@ -42,8 +42,8 @@ backend/
 Requisitos: Node.js 18+ y PostgreSQL (local o en la nube).
 
 ```bash
-git clone https://github.com/<tu-usuario>/ecommerce-backend.git
-cd ecommerce-backend
+git clone https://github.com/Valen89hh/practica-calificada-03-backend.git
+cd practica-calificada-03-backend
 npm install
 
 # Variables de entorno
@@ -139,7 +139,7 @@ curl -X POST http://localhost:4000/api/products \
    - Env vars:
      - `DATABASE_URL` = URL de Postgres de Render
      - `PICSUM_LIST_URL` = `https://picsum.photos/v2/list`
-     - `CORS_ORIGIN` = `https://<tu-frontend>.vercel.app`
+     - `CORS_ORIGIN` = `https://practica-calificada-03-frontend.vercel.app`
 3. La tabla `products` se crea automáticamente al primer arranque.
 
-URL del backend en línea: `https://<completar>.onrender.com`
+URL del backend en línea: `https://practica-calificada-03-backend.onrender.com`

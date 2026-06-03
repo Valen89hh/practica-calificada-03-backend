@@ -1,0 +1,51 @@
+### Pruebas rápidas de la API (usar con la extensión "REST Client" de VS Code)
+@host = http://localhost:4000
+
+### Listar todos
+GET {{host}}/api/products
+
+### Obtener por ID
+GET {{host}}/api/products/1
+
+### Crear (imagen automática desde Lorem Picsum)
+POST {{host}}/api/products
+Content-Type: application/json
+
+{
+  "name": "Camiseta básica",
+  "description": "Algodón 100%",
+  "price": 49.90,
+  "stock": 100
+}
+
+### Crear con imagen propia
+POST {{host}}/api/products
+Content-Type: application/json
+
+{
+  "name": "Zapatillas Running",
+  "description": "Ligeras y cómodas",
+  "price": 199.90,
+  "stock": 25,
+  "image_url": "https://picsum.photos/id/21/400/300"
+}
+
+### Actualizar (parcial)
+PUT {{host}}/api/products/1
+Content-Type: application/json
+
+{
+  "price": 39.90,
+  "stock": 80
+}
+
+### Eliminar
+DELETE {{host}}/api/products/1
+
+### Probar validación (debe devolver 400)
+POST {{host}}/api/products
+Content-Type: application/json
+
+{
+  "name": "x"
+}
